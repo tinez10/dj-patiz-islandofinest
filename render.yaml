@@ -1,0 +1,55 @@
+services:
+  - type: web
+    name: dj-patiz
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: DJ Patiz
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: dj-patiz-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: dj-patiz-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: dj-patiz-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: dj-patiz-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: dj-patiz-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: FILESYSTEM_DISK
+        value: local
+
+databases:
+  - name: dj-patiz-db
+    plan: free
